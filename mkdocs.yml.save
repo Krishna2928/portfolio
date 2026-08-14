@@ -1,0 +1,9 @@
+nav:
+  - Home: index.md
+  - API Reference: api-reference.md
+site_name: Krishna Mehta — Technical Writing Portfolio
+theme:
+  name: material
+nav:
+  - Home: index.md
+

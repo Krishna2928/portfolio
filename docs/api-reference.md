@@ -98,3 +98,59 @@ curl -X PATCH \
 ```
  
 Returns `200 OK` (not `201` — that's only for creation), with `state` now `"closed"` and `closed_at` populated with a real timestamp instead of `null`.
+
+## Code samples
+
+Beyond the curl examples above, here's the same "list issues" call implemented as working code, not just a documented request shape.
+
+### Python
+
+```python
+import os
+import requests
+
+token = os.environ.get("GITHUB_TOKEN")
+headers = {"Authorization": f"Bearer {token}"}
+url = "https://api.github.com/repos/mkdocs/mkdocs/issues"
+
+response = requests.get(url, headers=headers)
+response.raise_for_status()
+
+issues = response.json()
+for issue in issues[:5]:
+    print(f"#{issue['number']}: {issue['title']}")
+```
+
+Real output from running this script:
+```
+#4208: fix: dedent PathSpec config values before compiling patterns
+#4207: fix: give a clean error when the dev server fails to bind
+#4167: Searching for words that match Python keywords won't return anything
+#4164: docs: hyphenate "third-party" and improve punctuation in README
+#4162: fix: handle SIGTERM in serve command to clean up temp site_dir
+```
+
+### JavaScript
+
+```javascript
+const token = process.env.GITHUB_TOKEN;
+const url = "https://api.github.com/repos/mkdocs/mkdocs/issues";
+
+const response = await fetch(url, {
+  headers: { Authorization: `Bearer ${token}` }
+});
+
+const issues = await response.json();
+issues.slice(0, 5).forEach(issue => {
+  console.log(`#${issue.number}: ${issue.title}`);
+});
+```
+
+Real output from running this script:
+```
+#4208: fix: dedent PathSpec config values before compiling patterns
+#4207: fix: give a clean error when the dev server fails to bind
+#4167: Searching for words that match Python keywords won't return anything
+#4164: docs: hyphenate "third-party" and improve punctuation in README
+#4162: fix: handle SIGTERM in serve command to clean up temp site_dir
+```

@@ -335,6 +335,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#code-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code samples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Code samples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#javascript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JavaScript
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -424,6 +463,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#code-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code samples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Code samples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#javascript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JavaScript
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -506,6 +584,50 @@
   https://api.github.com/repos/Krishna2928/portfolio/issues/1
 </code></pre>
 <p>Returns <code>200 OK</code> (not <code>201</code> — that's only for creation), with <code>state</code> now <code>"closed"</code> and <code>closed_at</code> populated with a real timestamp instead of <code>null</code>.</p>
+<h2 id="code-samples">Code samples</h2>
+<p>Beyond the curl examples above, here's the same "list issues" call implemented as working code, not just a documented request shape.</p>
+<h3 id="python">Python</h3>
+<pre><code class="language-python">import os
+import requests
+
+token = os.environ.get(&quot;GITHUB_TOKEN&quot;)
+headers = {&quot;Authorization&quot;: f&quot;Bearer {token}&quot;}
+url = &quot;https://api.github.com/repos/mkdocs/mkdocs/issues&quot;
+
+response = requests.get(url, headers=headers)
+response.raise_for_status()
+
+issues = response.json()
+for issue in issues[:5]:
+    print(f&quot;#{issue['number']}: {issue['title']}&quot;)
+</code></pre>
+<p>Real output from running this script:</p>
+<pre><code>#4208: fix: dedent PathSpec config values before compiling patterns
+#4207: fix: give a clean error when the dev server fails to bind
+#4167: Searching for words that match Python keywords won't return anything
+#4164: docs: hyphenate &quot;third-party&quot; and improve punctuation in README
+#4162: fix: handle SIGTERM in serve command to clean up temp site_dir
+</code></pre>
+<h3 id="javascript">JavaScript</h3>
+<pre><code class="language-javascript">const token = process.env.GITHUB_TOKEN;
+const url = &quot;https://api.github.com/repos/mkdocs/mkdocs/issues&quot;;
+
+const response = await fetch(url, {
+  headers: { Authorization: `Bearer ${token}` }
+});
+
+const issues = await response.json();
+issues.slice(0, 5).forEach(issue =&gt; {
+  console.log(`#${issue.number}: ${issue.title}`);
+});
+</code></pre>
+<p>Real output from running this script:</p>
+<pre><code>#4208: fix: dedent PathSpec config values before compiling patterns
+#4207: fix: give a clean error when the dev server fails to bind
+#4167: Searching for words that match Python keywords won't return anything
+#4164: docs: hyphenate &quot;third-party&quot; and improve punctuation in README
+#4162: fix: handle SIGTERM in serve command to clean up temp site_dir
+</code></pre>
 
 
 

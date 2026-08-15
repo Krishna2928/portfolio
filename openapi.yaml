@@ -5,11 +5,15 @@ info:
   version: "1.0.0"
 servers:
   - url: https://api.github.com
+tags:
+  - name: Issues
+    description: Read, create, and close issues on a repository.
 paths:
   /repos/{owner}/{repo}/issues:
     get:
+      tags: [Issues]
       summary: List repository issues
-      description: Returns both issues and pull requests — GitHub treats a PR as a special kind of issue internally.
+      description: Returns both issues and pull requests. GitHub treats a pull request as a special kind of issue internally.
       parameters:
         - name: owner
           in: path
@@ -27,6 +31,7 @@ paths:
         '200':
           description: A list of issues and pull requests
     post:
+      tags: [Issues]
       summary: Create an issue
       security:
         - bearerAuth: []
@@ -59,6 +64,7 @@ paths:
           description: Issue created
   /repos/{owner}/{repo}/issues/{issue_number}:
     get:
+      tags: [Issues]
       summary: Get a single issue
       parameters:
         - name: owner
@@ -80,6 +86,7 @@ paths:
         '200':
           description: The issue
     patch:
+      tags: [Issues]
       summary: Close an issue
       security:
         - bearerAuth: []

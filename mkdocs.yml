@@ -1,6 +1,9 @@
 site_name: Krishna Mehta — Technical Writing Portfolio
 theme:
   name: material
+plugins:
+  - swagger-ui-tag
 nav:
   - Home: index.md
   - API Reference: api-reference.md
+  - Try the API: api-interactive.md

@@ -1,0 +1,118 @@
+openapi: 3.0.3
+info:
+  title: GitHub Issues API — Reference
+  description: A hand-verified reference for four endpoints on GitHub's REST API, built as part of a technical writing portfolio.
+  version: "1.0.0"
+servers:
+  - url: https://api.github.com
+paths:
+  /repos/{owner}/{repo}/issues:
+    get:
+      summary: List repository issues
+      description: Returns both issues and pull requests — GitHub treats a PR as a special kind of issue internally.
+      parameters:
+        - name: owner
+          in: path
+          required: true
+          schema:
+            type: string
+          example: mkdocs
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+          example: mkdocs
+      responses:
+        '200':
+          description: A list of issues and pull requests
+    post:
+      summary: Create an issue
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: owner
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+              properties:
+                title:
+                  type: string
+                body:
+                  type: string
+      responses:
+        '201':
+          description: Issue created
+  /repos/{owner}/{repo}/issues/{issue_number}:
+    get:
+      summary: Get a single issue
+      parameters:
+        - name: owner
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: issue_number
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The issue
+    patch:
+      summary: Close an issue
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: owner
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: issue_number
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                state:
+                  type: string
+                  example: closed
+      responses:
+        '200':
+          description: Issue updated
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

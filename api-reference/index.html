@@ -508,8 +508,8 @@
 
 
 
-<h1 id="github-issues-api-reference">GitHub Issues API — Reference</h1>
-<p>A reference for four endpoints on GitHub's REST API, documented and verified by hand — every request below was actually run, and every example response is real output, not invented.</p>
+<h1 id="github-issues-api-reference">GitHub Issues API Reference</h1>
+<p>A reference for four endpoints on GitHub's REST API, documented and verified by hand. Every request below was actually run, and every example response is real output, not invented.</p>
 <h2 id="authentication">Authentication</h2>
 <p>All requests use a Bearer token in the Authorization header:</p>
 <pre><code>Authorization: Bearer YOUR_GITHUB_TOKEN
@@ -522,7 +522,7 @@
 <pre><code class="language-bash">curl -H &quot;Authorization: Bearer YOUR_GITHUB_TOKEN&quot; \
   https://api.github.com/repos/mkdocs/mkdocs/issues
 </code></pre>
-<p><strong>Note:</strong> this endpoint returns both issues and pull requests — GitHub internally treats a PR as a special kind of issue. Any item with a <code>pull_request</code> field in the response is a PR, not a true issue. To get only real issues, use the Search API instead: <code>GET /search/issues?q=repo:{owner}/{repo}+is:issue+is:open</code>.</p>
+<p><strong>Note:</strong> this endpoint returns both issues and pull requests. GitHub internally treats a pull request (PR) as a special kind of issue. Any item with a <code>pull_request</code> field in the response is a PR, not a true issue. To get only real issues, use the Search API instead: <code>GET /search/issues?q=repo:{owner}/{repo}+is:issue+is:open</code>.</p>
 <h2 id="get-a-single-issue">Get a single issue</h2>
 <pre><code>GET https://api.github.com/repos/{owner}/{repo}/issues/{issue_number}
 </code></pre>
@@ -556,7 +556,7 @@
   -d '{&quot;title&quot;:&quot;Test issue for portfolio API documentation&quot;,&quot;body&quot;:&quot;Created via Postman while building the API reference doc artifact.&quot;}' \
   https://api.github.com/repos/Krishna2928/portfolio/issues
 </code></pre>
-<p>Returns <code>201 Created</code> on success, with the full new issue object — including a real <code>number</code>, which you'll need for any follow-up request.</p>
+<p>Returns <code>201 Created</code> on success, with the full new issue object, including a real <code>number</code> that you'll need for any follow-up request.</p>
 <h2 id="close-an-issue">Close an issue</h2>
 <pre><code>PATCH https://api.github.com/repos/{owner}/{repo}/issues/{issue_number}
 </code></pre>
@@ -572,9 +572,9 @@
   -d '{&quot;state&quot;:&quot;closed&quot;}' \
   https://api.github.com/repos/Krishna2928/portfolio/issues/1
 </code></pre>
-<p>Returns <code>200 OK</code> (not <code>201</code> — that's only for creation), with <code>state</code> now <code>"closed"</code> and <code>closed_at</code> populated with a real timestamp instead of <code>null</code>.</p>
+<p>Returns <code>200 OK</code>, not <code>201</code>, which is reserved for creation. The response shows <code>state</code> as <code>"closed"</code> and <code>closed_at</code> populated with a real timestamp instead of <code>null</code>.</p>
 <h2 id="code-samples">Code samples</h2>
-<p>Beyond the curl examples above, here's the same "list issues" call implemented as working code, not just a documented request shape.</p>
+<p>The examples below implement the same list-issues request as working code, in Python and in JavaScript, rather than just documenting the request shape.</p>
 <h3 id="python">Python</h3>
 <pre><code class="language-python">import os
 import requests

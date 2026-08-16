@@ -1,7 +1,7 @@
 # Try the API
 
-This renders the OpenAPI spec as an interactive reference. GET requests can be run directly from this page. POST and PATCH are fully documented here, but not live-testable — making those actually executable would mean giving write access to a real GitHub repository to anyone who visits this page, which isn't something this site does.
+This page renders the OpenAPI spec as a live, interactive reference. You can run GET requests directly from here. POST and PATCH are fully documented, but not live-testable. Making those requests executable would mean giving write access to a real GitHub repository to anyone who visits this page, which this site does not do.
 
-To try a GET request yourself: click "Try it out" on an endpoint below, fill in `mkdocs` for both `owner` and `repo`, then click "Execute."
+To try a GET request: click **Try it out** on an endpoint below, enter `mkdocs` for both `owner` and `repo`, then click **Execute**.
 
 <swagger-ui src="openapi.yaml"/>

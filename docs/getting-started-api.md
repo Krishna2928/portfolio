@@ -1,4 +1,4 @@
-# Getting Started
+# Getting Started with the API
 
 ## Overview
 
@@ -10,7 +10,7 @@ This page explains how to read the documentation on this site. It covers:
 
 Read the following pages in this order:
 
-1. Getting Started (this page)
+1. Getting Started with the API (this page)
 2. [API Reference](api-reference.md)
 3. [Try the API](api-interactive.md)
 

@@ -5,6 +5,6 @@ plugins:
   - swagger-ui-tag
 nav:
   - Home: index.md
-  - Getting Started: getting-started.md
+  - Getting Started with the API: getting-started-api.md
   - API Reference: api-reference.md
   - Try the API: api-interactive.md

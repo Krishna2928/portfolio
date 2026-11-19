@@ -1,10 +1,30 @@
-site_name: Krishna Mehta — Technical Writing Portfolio
+site_name: "Krishna Mehta: Technical and UX Writing Portfolio"
 theme:
   name: material
+  features:
+    - navigation.tabs
+    - navigation.top
+markdown_extensions:
+  - attr_list
+  - md_in_html
+extra_css:
+  - stylesheets/extra.css
 plugins:
   - swagger-ui-tag
+  - glightbox
 nav:
   - Home: index.md
-  - Getting Started with the API: getting-started-api.md
-  - API Reference: api-reference.md
-  - Try the API: api-interactive.md
+  - API Documentation:
+      - Getting Started with the API: getting-started-api.md
+      - API Reference: api-reference.md
+      - Try the API: api-interactive.md
+  - Docs-as-Code Migration: docs-as-code-migration.md
+  - UX Writing:
+      - "Overview": ux-writing/index.md
+      - "How I work": ux-writing/process.md
+      - "Predictions: rewriting Intent-Based Segments": ux-writing/predictions.md
+      - "CleverTap Email add-on": ux-writing/clevertap-email-add-on.md
+      - "Free trial payment step": ux-writing/free-trial-payment.md
+      - "Link parameter tooltips": ux-writing/link-parameter-tooltips.md
+      - "Consistent button names": ux-writing/button-naming.md
+      - "More samples": ux-writing/more-samples.md

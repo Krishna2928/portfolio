@@ -1,0 +1,31 @@
+name: Test documentation examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday, to catch API changes between edits
+
+permissions:
+  contents: read
+
+jobs:
+  run-python-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the libraries the examples use
+        run: pip install requests
+
+      - name: Run every Python example in the docs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tests/run_doc_examples.py

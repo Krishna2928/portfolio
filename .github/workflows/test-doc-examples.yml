@@ -31,4 +31,6 @@ jobs:
         run: python tests/run_doc_examples.py
 
       - name: Check that the API docs match the OpenAPI spec
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tests/validate_openapi_examples.py

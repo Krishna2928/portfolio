@@ -22,10 +22,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install the libraries the examples use
-        run: pip install requests
+      - name: Install the libraries the checks use
+        run: pip install requests pyyaml jsonschema openapi-spec-validator
 
       - name: Run every Python example in the docs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tests/run_doc_examples.py
+
+      - name: Check that the API docs match the OpenAPI spec
+        run: python tests/validate_openapi_examples.py

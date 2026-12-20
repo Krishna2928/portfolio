@@ -1,0 +1,30 @@
+# Krishna Mehta: Technical and UX Writing Portfolio
+
+> Portfolio of Krishna Mehta, a technical writer with five years of experience in developer documentation, API references, docs-as-code workflows, and UX writing. The site documents a real API (GitHub Issues) with every request run and verified, plus case studies from work at CleverTap.
+
+Pages are written in plain English with numbered steps for procedures. API request and response examples show real output. The CleverTap case studies describe my own work; customer data and private repositories are not shown.
+
+## API documentation
+
+- [Getting Started with the API](https://krishna2928.github.io/portfolio/getting-started-api/): Authentication and a first request to the GitHub Issues API, with Python and JavaScript code samples.
+- [API Reference](https://krishna2928.github.io/portfolio/api-reference/): Four endpoints (list, retrieve, create, and close an issue), each request run directly, with the real responses shown.
+- [Try the API](https://krishna2928.github.io/portfolio/api-interactive/): Interactive OpenAPI (Swagger UI) page that runs read-only requests live.
+
+## Case studies
+
+- [Docs-as-code migration](https://krishna2928.github.io/portfolio/docs-as-code-migration/): Migration of 3,000+ CleverTap pages from ReadMe to ReadMe MDX, the GitHub staging and production workflow, post-launch problems, and the outcome.
+
+## UX writing
+
+- [UX Writing overview](https://krishna2928.github.io/portfolio/ux-writing/): Scope and structure of the UX copy samples from the CleverTap dashboard.
+- [How I work](https://krishna2928.github.io/portfolio/ux-writing/process/): The steps from feature to final copy, and the writing principles behind them.
+- [Predictions: rewriting Intent-Based Segments](https://krishna2928.github.io/portfolio/ux-writing/predictions/): Copy for a revamped feature, from the first-run screen to the analysis view.
+- [CleverTap Email add-on](https://krishna2928.github.io/portfolio/ux-writing/clevertap-email-add-on/): Copy for an add-on card, setup modal, and persistent warning.
+- [Free trial payment step](https://krishna2928.github.io/portfolio/ux-writing/free-trial-payment/): Copy for a payment step in the free trial signup flow.
+- [Link parameter tooltips](https://krishna2928.github.io/portfolio/ux-writing/link-parameter-tooltips/): Tooltips that explain what a checkbox does before users select it.
+- [Consistent button names](https://krishna2928.github.io/portfolio/ux-writing/button-naming/): A proposal to standardize button names that shipped.
+
+## Optional
+
+- [More samples](https://krishna2928.github.io/portfolio/ux-writing/more-samples/): One-click Unsubscribe, a restricted-page warning, and a first-run empty state.
+- [Home](https://krishna2928.github.io/portfolio/): About me and an overview of the site.

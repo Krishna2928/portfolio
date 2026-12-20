@@ -30,6 +30,12 @@ paths:
       responses:
         '200':
           description: A list of issues and pull requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Issue'
     post:
       tags: [Issues]
       summary: Create an issue
@@ -62,6 +68,10 @@ paths:
       responses:
         '201':
           description: Issue created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Issue'
   /repos/{owner}/{repo}/issues/{issue_number}:
     get:
       tags: [Issues]
@@ -85,6 +95,10 @@ paths:
       responses:
         '200':
           description: The issue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Issue'
     patch:
       tags: [Issues]
       summary: Close an issue
@@ -118,7 +132,42 @@ paths:
       responses:
         '200':
           description: Issue updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Issue'
 components:
+  schemas:
+    Issue:
+      type: object
+      description: An issue, trimmed to the fields this reference documents. GitHub returns more fields.
+      required:
+        - number
+        - title
+        - state
+        - comments
+        - created_at
+        - html_url
+      properties:
+        number:
+          type: integer
+        title:
+          type: string
+        state:
+          type: string
+          enum: [open, closed]
+        comments:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        closed_at:
+          type: string
+          format: date-time
+          nullable: true
+        html_url:
+          type: string
+          format: uri
   securitySchemes:
     bearerAuth:
       type: http
